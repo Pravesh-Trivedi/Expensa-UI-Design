@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction Details — Expensa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'on-accent': '#2A2A2A',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#78350F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#003B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14532D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D6451',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE7CE',
+        'light-on-secondary-container': '#1F3525',
+        'light-tertiary': '#591D28',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#75333E',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF4',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF4',
+        'light-surface-dim': '#D8DBD5',
+        'light-surface-bright': '#F8FAF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EE',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E7E9E3',
+        'light-surface-container-highest': '#E1E3DD',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#717970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2E312D',
+        'light-inverse-on-surface': '#EFF2EB',
+        'light-inverse-primary': '#96D5A3',
+        'dark-primary': '#27845B',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-pressed': '#1F704C',
+        'dark-primary-container': '#193D2D',
+        'dark-on-primary-container': '#A8E0BD',
+        'dark-secondary': '#A9B5AD',
+        'dark-on-secondary': '#101113',
+        'dark-secondary-container': '#193D2D',
+        'dark-on-secondary-container': '#A8E0BD',
+        'dark-tertiary': '#8B94A3',
+        'dark-on-tertiary': '#101113',
+        'dark-tertiary-container': '#222725',
+        'dark-on-tertiary-container': '#A9B5AD',
+        'dark-attention': '#FCD34D',
+        'dark-on-attention': '#101113',
+        'dark-attention-container': '#2D2412',
+        'dark-on-attention-container': '#FCD34D',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#101113',
+        'dark-success-container': '#122B1E',
+        'dark-on-success-container': '#4ADE80',
+        'dark-error': '#F87171',
+        'dark-on-error': '#101113',
+        'dark-error-container': '#3B181C',
+        'dark-on-error-container': '#F87171',
+        'dark-background': '#101113',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#191C1B',
+        'dark-surface-dim': '#101113',
+        'dark-surface-bright': '#222725',
+        'dark-surface-container-lowest': '#101113',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#222725',
+        'dark-surface-container-high': '#222725',
+        'dark-surface-container-highest': '#2A313B',
+        'dark-on-surface': '#F3F4F6',
+        'dark-surface-variant': '#222725',
+        'dark-on-surface-variant': '#A9B5AD',
+        'dark-outline': '#8B94A3',
+        'dark-outline-variant': '#2A313B',
+        'dark-inverse-surface': '#F3F4F6',
+        'dark-inverse-on-surface': '#101113',
+        'dark-inverse-primary': '#A8E0BD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'chip-tap': '100ms',
+        'overlay-enter': '220ms',
+        'overlay-exit': '150ms',
+      },
+      transitionDelay: {
+        'chip-tap': '0ms',
+        'overlay-enter': '0ms',
+        'overlay-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'chip-tap': 'ease-out',
+        'overlay-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'overlay-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-dark-background relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header: Back button, Title, Edit icon -->
+    <header class="sticky top-0 z-20 bg-dark-background/95 border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-variant text-dark-on-surface-variant hover:bg-dark-surface-container-highest transition-colors duration-chip-tap ease-chip-tap shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 class="font-headline text-headline-md text-dark-on-surface truncate" data-design-text-token="headline-md">Transaction Details</h1>
+      </div>
+
+      <button type="button" aria-label="Edit transaction" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-variant text-dark-on-primary-container hover:bg-dark-secondary-container transition-colors duration-chip-tap ease-chip-tap shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Amount Hero Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-dark-surface border border-dark-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-full bg-dark-secondary-container text-dark-on-secondary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">shopping_bag</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Shopping</span>
+          <p class="font-display text-display-lg-mobile text-dark-on-primary-container tabular-nums" data-design-text-token="display-lg-mobile">Rs. 1,250.00</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm flex-wrap justify-center">
+          <span class="font-body text-body-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">08 Dec 2026 • 06:30 PM</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-success-container text-dark-on-success-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">Confirmed</span>
+          </span>
+        </div>
+      </article>
+
+      <!-- Transaction Information Card -->
+      <section aria-label="Transaction metadata" class="bg-dark-surface border border-dark-outline-variant rounded-lg divide-y divide-dark-outline-variant">
+        <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Category</span>
+          <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Shopping</span>
+        </div>
+
+        <div class="px-gutter-lg py-gutter-md flex items-start justify-between gap-gutter-md">
+          <span class="font-body text-body-md text-dark-on-surface-variant shrink-0" data-design-text-token="body-md">Note</span>
+          <span class="font-body text-body-md text-dark-on-surface text-right text-pretty" data-design-text-token="body-md">Groceries and household items</span>
+        </div>
+
+        <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Date</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">08 December 2026</span>
+        </div>
+
+        <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Time</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">06:30 PM</span>
+        </div>
+
+        <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Source</span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-variant text-dark-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">sms</span>
+            <span data-design-text-token="label-sm">Bank SMS (CBoI)</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Collapsible Read-Only Original SMS Card -->
+      <section aria-label="Original SMS" class="bg-dark-surface-container border border-dark-outline-variant rounded-lg overflow-hidden">
+        <button id="detail-sms-toggle" type="button" aria-expanded="true" aria-controls="detail-sms-body" class="w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-dark-surface-variant transition-colors duration-chip-tap ease-chip-tap">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">mark_email_read</span>
+            <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Original Bank SMS</span>
+          </div>
+          <span id="detail-sms-chevron" class="material-symbols-outlined text-[20px] text-dark-on-surface-variant transition-transform duration-chip-tap" aria-hidden="true">expand_less</span>
+        </button>
+
+        <div id="detail-sms-body" class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-dark-outline-variant flex flex-col gap-gutter-md">
+          <p class="font-mono text-mono-sm text-dark-on-surface-variant text-pretty" data-design-text-token="mono-sm">
+            &#34;A/c XX5319 debited by Rs. 1,250.00 via UPI with Ref No. 418920341209 Total Bal Rs. 18,420.15 Clr Bal Rs. 18,420.15. -CBoI&#34;
+          </p>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Read-only on-device log</span>
+            <button id="copy-sms-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-dark-surface border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:bg-dark-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+              <span id="copy-sms-label" data-design-text-token="label-md">Copy SMS</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Actions: Edit Expense & Delete Expense (Soft Delete, No Confirmation Dialog) -->
+    <footer class="sticky bottom-0 z-20 bg-dark-surface border-t border-dark-outline-variant px-page-margin py-gutter-md grid grid-cols-2 gap-gutter-md">
+      <!-- COMPONENT: button-destructive -->
+      <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md rounded-md bg-dark-error-container text-dark-on-error-container font-label text-label-lg hover:opacity-90 transition-opacity duration-chip-tap ease-chip-tap">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+        <span data-design-text-token="label-lg">Delete Expense</span>
+      </button>
+
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-pressed active:bg-dark-primary-pressed transition-colors duration-chip-tap ease-chip-tap">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+        <span data-design-text-token="label-lg">Edit Expense</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('detail-sms-toggle');
+      const body = document.getElementById('detail-sms-body');
+      const chevron = document.getElementById('detail-sms-chevron');
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        body.classList.toggle('hidden');
+        chevron.textContent = expanded ? 'expand_more' : 'expand_less';
+      });
+
+      const copyBtn = document.getElementById('copy-sms-btn');
+      const copyLabel = document.getElementById('copy-sms-label');
+      copyBtn.addEventListener('click', () => {
+        copyLabel.textContent = 'Copied';
+        setTimeout(() => { copyLabel.textContent = 'Copy SMS'; }, 2000);
+      });
+    })();
+  </script>
+
+
+</body></html>

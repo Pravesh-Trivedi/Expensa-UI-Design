@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMS Quick-Log Overlay — Expensa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'on-accent': '#2A2A2A',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#78350F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#003B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14532D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D6451',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE7CE',
+        'light-on-secondary-container': '#1F3525',
+        'light-tertiary': '#591D28',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#75333E',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF4',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF4',
+        'light-surface-dim': '#D8DBD5',
+        'light-surface-bright': '#F8FAF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EE',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E7E9E3',
+        'light-surface-container-highest': '#E1E3DD',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#717970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2E312D',
+        'light-inverse-on-surface': '#EFF2EB',
+        'light-inverse-primary': '#96D5A3',
+        'dark-primary': '#27845B',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-pressed': '#1F704C',
+        'dark-primary-container': '#193D2D',
+        'dark-on-primary-container': '#A8E0BD',
+        'dark-secondary': '#A9B5AD',
+        'dark-on-secondary': '#101113',
+        'dark-secondary-container': '#193D2D',
+        'dark-on-secondary-container': '#A8E0BD',
+        'dark-tertiary': '#8B94A3',
+        'dark-on-tertiary': '#101113',
+        'dark-tertiary-container': '#222725',
+        'dark-on-tertiary-container': '#A9B5AD',
+        'dark-attention': '#FCD34D',
+        'dark-on-attention': '#101113',
+        'dark-attention-container': '#2D2412',
+        'dark-on-attention-container': '#FCD34D',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#101113',
+        'dark-success-container': '#122B1E',
+        'dark-on-success-container': '#4ADE80',
+        'dark-error': '#F87171',
+        'dark-on-error': '#101113',
+        'dark-error-container': '#3B181C',
+        'dark-on-error-container': '#F87171',
+        'dark-background': '#101113',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#191C1B',
+        'dark-surface-dim': '#101113',
+        'dark-surface-bright': '#222725',
+        'dark-surface-container-lowest': '#101113',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#222725',
+        'dark-surface-container-high': '#222725',
+        'dark-surface-container-highest': '#2A313B',
+        'dark-on-surface': '#F3F4F6',
+        'dark-surface-variant': '#222725',
+        'dark-on-surface-variant': '#A9B5AD',
+        'dark-outline': '#8B94A3',
+        'dark-outline-variant': '#2A313B',
+        'dark-inverse-surface': '#F3F4F6',
+        'dark-inverse-on-surface': '#101113',
+        'dark-inverse-primary': '#A8E0BD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'chip-tap': '100ms',
+        'overlay-enter': '220ms',
+        'overlay-exit': '150ms',
+      },
+      transitionDelay: {
+        'chip-tap': '0ms',
+        'overlay-enter': '0ms',
+        'overlay-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'chip-tap': 'ease-out',
+        'overlay-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'overlay-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body">
+  <div class="min-h-[884px] max-w-md mx-auto relative flex flex-col justify-between bg-dark-surface-container-highest overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Simulated underlying Android screen behind TYPE_APPLICATION_OVERLAY -->
+    <div aria-hidden="true" class="flex-1 flex flex-col p-gutter-lg gap-gutter-lg bg-dark-surface-variant select-none pointer-events-none">
+      <!-- Android status bar -->
+      <div class="flex items-center justify-between text-dark-on-surface-variant">
+        <span class="font-mono text-mono-sm tabular-nums">14:14</span>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-[16px]">wifi</span>
+          <span class="material-symbols-outlined text-[16px]">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Simulated active UPI app screen behind overlay -->
+      <div class="mt-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+        <div class="w-10 h-10 rounded-full bg-dark-success-container text-dark-on-success-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">check_circle</span>
+        </div>
+        <p class="font-headline text-headline-md text-dark-on-surface">Payment Successful</p>
+        <p class="font-display text-display-lg-mobile text-dark-on-surface tabular-nums">₹31.00</p>
+        <p class="font-body text-body-sm text-dark-on-surface-variant">Paid via UPI • Ref 175614708656</p>
+      </div>
+    </div>
+
+    <!-- Floating System Overlay Window (TYPE_APPLICATION_OVERLAY) -->
+    <main class="relative z-10 px-gutter-lg pb-gutter-xl pt-gutter-lg mt-auto mb-auto">
+      <section aria-label="Quick expense log popup" class="bg-dark-surface-container border border-dark-outline-variant rounded-xl shadow-2xl p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Overlay header: Bank badge + Auto-dismiss countdown + Close -->
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-success-container text-dark-on-success-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">sms</span>
+              <span data-design-text-token="label-sm">CBoI • XX5319</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-attention-container text-dark-on-attention-container font-label text-label-sm tabular-nums">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">timer</span>
+              <span id="countdown-label" data-design-text-token="label-sm">Auto-save 18s</span>
+            </span>
+          </div>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close popup" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-dark-surface-variant text-dark-on-surface-variant hover:bg-dark-surface-container-highest transition-colors duration-chip-tap ease-chip-tap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Auto-detected Amount (editable fallback supported) -->
+        <div class="bg-dark-surface-container rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-baseline gap-gutter-xs">
+              <span class="font-headline text-headline-md text-dark-on-surface-variant" data-design-text-token="headline-md">Rs.</span>
+              <input id="amount-input" type="text" inputmode="decimal" value="31.00" aria-label="Transaction amount in Rupees" class="w-36 bg-transparent border-0 p-0 font-display text-display-lg-mobile text-dark-on-primary-container tabular-nums focus:ring-0 focus:outline-none">
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Auto-detected from SMS (tap amount to edit)
+            </p>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant shrink-0" aria-hidden="true">edit</span>
+        </div>
+
+        <!-- Quick-tap Category Selection -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Category</span>
+          <div id="category-chips" class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- COMPONENT: chip-filter-selected -->
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-category="Food" aria-pressed="true" type="button" class="category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary border border-dark-primary font-label text-label-md transition-colors duration-chip-tap ease-chip-tap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+              <span data-design-text-token="label-md">Food</span>
+            </button>
+
+            <!-- COMPONENT: chip-action -->
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-category="Transport" aria-pressed="false" type="button" class="category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:bg-dark-surface-variant transition-colors duration-chip-tap ease-chip-tap">
+              <span data-design-text-token="label-md">Transport</span>
+            </button>
+
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-category="Shopping" aria-pressed="false" type="button" class="category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:bg-dark-surface-variant transition-colors duration-chip-tap ease-chip-tap">
+              <span data-design-text-token="label-md">Shopping</span>
+            </button>
+
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-category="Bills" aria-pressed="false" type="button" class="category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:bg-dark-surface-variant transition-colors duration-chip-tap ease-chip-tap">
+              <span data-design-text-token="label-md">Bills</span>
+            </button>
+
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-category="Other" aria-pressed="false" type="button" class="category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:bg-dark-surface-variant transition-colors duration-chip-tap ease-chip-tap">
+              <span data-design-text-token="label-md">Other</span>
+            </button>
+
+            <!-- COMPONENT: chip-with-icon -->
+            <button id="add-new-category-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-surface border border-dashed border-dark-outline text-dark-on-surface-variant font-label text-label-md hover:bg-dark-surface-container transition-colors duration-chip-tap ease-chip-tap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Add New</span>
+            </button>
+          </div>
+
+          <!-- Hidden custom category input (only shown when + Add New is tapped) -->
+          <div id="custom-category-row" class="hidden pt-gutter-xs">
+            <input id="custom-category-input" type="text" placeholder="New category name (e.g. Health)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Optional Note (explicitly NOT auto-focused) -->
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Note (optional)</span>
+          <input type="text" placeholder="e.g. Paneer roll stall" aria-describedby="overlay-note-hint" class="w-full px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+          <span id="overlay-note-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Optional reminder — tap Save directly if not needed</span>
+        </label>
+
+        <!-- Primary Save CTA -->
+        <!-- COMPONENT: button-primary -->
+        <button id="save-expense-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-pressed active:bg-dark-primary-pressed active:scale-[0.98] transition-transform duration-chip-tap ease-chip-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          <span data-design-text-token="label-lg">Save Expense</span>
+        </button>
+
+        <!-- Raw SMS snippet reference -->
+        <div class="pt-gutter-sm border-t border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Matched bank SMS</span>
+          <p class="font-mono text-mono-sm text-dark-on-surface-variant text-pretty" data-design-text-token="mono-sm">
+            &#34;A/c XX5319 debited by Rs. 31.00 via UPI with Ref No. 175614708656 Total Bal Rs. 444.05. -CBoI&#34;
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom hint bar -->
+    <div class="relative z-10 px-gutter-lg pb-gutter-lg text-center">
+      <p class="font-body text-body-sm text-dark-on-surface bg-dark-surface-variant inline-block px-gutter-md py-gutter-xs rounded-full" data-design-text-token="body-sm">
+        Ignored popups auto-save as Uncategorized after 18s
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.category-chip');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => {
+            c.setAttribute('aria-pressed', 'false');
+            c.className = 'category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:bg-dark-surface-variant transition-colors duration-chip-tap ease-chip-tap';
+            const icon = c.querySelector('.material-symbols-outlined');
+            if (icon) icon.remove();
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.className = 'category-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary border border-dark-primary font-label text-label-md transition-colors duration-chip-tap ease-chip-tap';
+          const check = document.createElement('span');
+          check.className = 'material-symbols-outlined text-[16px]';
+          check.setAttribute('aria-hidden', 'true');
+          check.textContent = 'check';
+          chip.prepend(check);
+        });
+      });
+
+      const addNewBtn = document.getElementById('add-new-category-btn');
+      const customRow = document.getElementById('custom-category-row');
+      if (addNewBtn && customRow) {
+        addNewBtn.addEventListener('click', () => {
+          customRow.classList.toggle('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

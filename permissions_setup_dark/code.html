@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permissions &amp; Setup — Expensa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'on-accent': '#2A2A2A',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#78350F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#003B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14532D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D6451',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE7CE',
+        'light-on-secondary-container': '#1F3525',
+        'light-tertiary': '#591D28',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#75333E',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF4',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF4',
+        'light-surface-dim': '#D8DBD5',
+        'light-surface-bright': '#F8FAF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EE',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E7E9E3',
+        'light-surface-container-highest': '#E1E3DD',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#717970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2E312D',
+        'light-inverse-on-surface': '#EFF2EB',
+        'light-inverse-primary': '#96D5A3',
+        'dark-primary': '#27845B',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-pressed': '#1F704C',
+        'dark-primary-container': '#193D2D',
+        'dark-on-primary-container': '#A8E0BD',
+        'dark-secondary': '#A9B5AD',
+        'dark-on-secondary': '#101113',
+        'dark-secondary-container': '#193D2D',
+        'dark-on-secondary-container': '#A8E0BD',
+        'dark-tertiary': '#8B94A3',
+        'dark-on-tertiary': '#101113',
+        'dark-tertiary-container': '#222725',
+        'dark-on-tertiary-container': '#A9B5AD',
+        'dark-attention': '#FCD34D',
+        'dark-on-attention': '#101113',
+        'dark-attention-container': '#2D2412',
+        'dark-on-attention-container': '#FCD34D',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#101113',
+        'dark-success-container': '#122B1E',
+        'dark-on-success-container': '#4ADE80',
+        'dark-error': '#F87171',
+        'dark-on-error': '#101113',
+        'dark-error-container': '#3B181C',
+        'dark-on-error-container': '#F87171',
+        'dark-background': '#101113',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#191C1B',
+        'dark-surface-dim': '#101113',
+        'dark-surface-bright': '#222725',
+        'dark-surface-container-lowest': '#101113',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#222725',
+        'dark-surface-container-high': '#222725',
+        'dark-surface-container-highest': '#2A313B',
+        'dark-on-surface': '#F3F4F6',
+        'dark-surface-variant': '#222725',
+        'dark-on-surface-variant': '#A9B5AD',
+        'dark-outline': '#8B94A3',
+        'dark-outline-variant': '#2A313B',
+        'dark-inverse-surface': '#F3F4F6',
+        'dark-inverse-on-surface': '#101113',
+        'dark-inverse-primary': '#A8E0BD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'chip-tap': '100ms',
+        'overlay-enter': '220ms',
+        'overlay-exit': '150ms',
+      },
+      transitionDelay: {
+        'chip-tap': '0ms',
+        'overlay-enter': '0ms',
+        'overlay-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'chip-tap': 'ease-out',
+        'overlay-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'overlay-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-dark-background relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared App Header -->
+    <header class="sticky top-0 z-20 bg-dark-background/95 border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md bg-dark-primary text-dark-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+        </div>
+        <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Expensa</h1>
+      </div>
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-success-container text-dark-on-success-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">shield_lock</span>
+        <span data-design-text-token="label-sm">Offline • CBoI</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Foreground Listener Status Banner -->
+      <article class="bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sensors</span>
+          </div>
+          <div>
+            <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">SMS Listener Active</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Foreground service • Local Room DB</p>
+          </div>
+        </div>
+        <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-success-container text-dark-on-success-container" data-design-text-token="label-sm">ON</span>
+      </article>
+
+      <!-- Android Permissions Checklist -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Required Android permissions">
+        <h2 class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Required Android Permissions</h2>
+
+        <!-- Permission 1: RECEIVE_SMS / READ_SMS -->
+        <article class="bg-dark-surface border border-dark-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">SMS Access</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">Detects incoming CBoI &#34;debited by&#34; messages</p>
+          </div>
+          <span class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-success-container text-dark-on-success-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">Granted</span>
+          </span>
+        </article>
+
+        <!-- Permission 2: SYSTEM_ALERT_WINDOW -->
+        <article class="bg-dark-surface border border-dark-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Display Over Other Apps</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">Draws the quick-log popup over any app</p>
+          </div>
+          <span class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-success-container text-dark-on-success-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">Granted</span>
+          </span>
+        </article>
+
+        <!-- Permission 3: Battery Optimization (Action needed) -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-dark-surface border border-dark-attention rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Battery Optimization</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Recommended for Xiaomi, Oppo &amp; Vivo</p>
+            </div>
+            <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-attention-container text-dark-on-attention-container shrink-0" data-design-text-token="label-sm">Review</span>
+          </header>
+          <div>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Exclude Expensa from battery saver so the OS never kills the background SMS listener.
+            </p>
+          </div>
+          <footer class="flex items-center justify-end gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-lg hover:bg-dark-surface-variant transition-colors duration-chip-tap ease-chip-tap">
+              <span data-design-text-token="label-lg">Open Settings</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Bank SMS Detection Pattern -->
+      <section class="bg-dark-surface border border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">CBoI SMS Pattern</h2>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">A/c XX5319</span>
+        </div>
+        <div class="bg-dark-surface-container rounded-md p-gutter-md">
+          <p class="font-mono text-mono-sm text-dark-on-surface break-all" data-design-text-token="mono-sm">
+            debited by Rs\.?\s*([\d,]+\.?\d*)
+          </p>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Fallback: empty editable amount</span>
+          <button type="button" class="shrink-0 px-gutter-md py-gutter-xs rounded-md border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:bg-dark-surface-variant">
+            <span data-design-text-token="label-md">Test Overlay</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Local Data & Backup -->
+      <section class="flex items-center justify-between bg-dark-surface-container border border-dark-outline-variant rounded-lg p-gutter-lg">
+        <div>
+          <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Local Backup</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">100% on-device SQLite (Room)</p>
+        </div>
+        <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-dark-surface border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:bg-dark-surface-variant">
+          <span data-design-text-token="label-md">Export CSV</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="sticky bottom-0 z-20 bg-dark-surface border-t border-dark-outline-variant px-gutter-lg py-gutter-sm grid grid-cols-3 gap-gutter-sm">
+      <a href="#" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:bg-dark-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-dark-on-surface-variant hover:bg-dark-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">donut_small</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Insights</span>
+      </a>
+      <a href="#" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-dark-secondary-container text-dark-on-secondary-container">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tune</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Setup</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

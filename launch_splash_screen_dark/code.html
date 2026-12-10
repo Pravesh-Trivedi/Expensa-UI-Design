@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expensa — Launch Splash Screen (Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'on-accent': '#2A2A2A',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#78350F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#003B1B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14532D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D6451',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE7CE',
+        'light-on-secondary-container': '#1F3525',
+        'light-tertiary': '#591D28',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#75333E',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF4',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF4',
+        'light-surface-dim': '#D8DBD5',
+        'light-surface-bright': '#F8FAF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EE',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E7E9E3',
+        'light-surface-container-highest': '#E1E3DD',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DCE5DA',
+        'light-on-surface-variant': '#404941',
+        'light-outline': '#717970',
+        'light-outline-variant': '#C0C9BE',
+        'light-inverse-surface': '#2E312D',
+        'light-inverse-on-surface': '#EFF2EB',
+        'light-inverse-primary': '#96D5A3',
+        'dark-primary': '#27845B',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-pressed': '#1F704C',
+        'dark-primary-container': '#193D2D',
+        'dark-on-primary-container': '#A8E0BD',
+        'dark-secondary': '#A9B5AD',
+        'dark-on-secondary': '#101113',
+        'dark-secondary-container': '#193D2D',
+        'dark-on-secondary-container': '#A8E0BD',
+        'dark-tertiary': '#8B94A3',
+        'dark-on-tertiary': '#101113',
+        'dark-tertiary-container': '#222725',
+        'dark-on-tertiary-container': '#A9B5AD',
+        'dark-attention': '#FCD34D',
+        'dark-on-attention': '#101113',
+        'dark-attention-container': '#2D2412',
+        'dark-on-attention-container': '#FCD34D',
+        'dark-success': '#4ADE80',
+        'dark-on-success': '#101113',
+        'dark-success-container': '#122B1E',
+        'dark-on-success-container': '#4ADE80',
+        'dark-error': '#F87171',
+        'dark-on-error': '#101113',
+        'dark-error-container': '#3B181C',
+        'dark-on-error-container': '#F87171',
+        'dark-background': '#101113',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#191C1B',
+        'dark-surface-dim': '#101113',
+        'dark-surface-bright': '#222725',
+        'dark-surface-container-lowest': '#101113',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#222725',
+        'dark-surface-container-high': '#222725',
+        'dark-surface-container-highest': '#2A313B',
+        'dark-on-surface': '#F3F4F6',
+        'dark-surface-variant': '#222725',
+        'dark-on-surface-variant': '#A9B5AD',
+        'dark-outline': '#8B94A3',
+        'dark-outline-variant': '#2A313B',
+        'dark-inverse-surface': '#F3F4F6',
+        'dark-inverse-on-surface': '#101113',
+        'dark-inverse-primary': '#A8E0BD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'chip-tap': '100ms',
+        'overlay-enter': '220ms',
+        'overlay-exit': '150ms',
+      },
+      transitionDelay: {
+        'chip-tap': '0ms',
+        'overlay-enter': '0ms',
+        'overlay-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'chip-tap': 'ease-out',
+        'overlay-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'overlay-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes logoEnter {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes nameEnter {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes taglineEnter {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes glowPulse {
+      0% { opacity: 0.25; transform: scale(0.94); }
+      55% { opacity: 0.9; transform: scale(1.06); }
+      100% { opacity: 0.5; transform: scale(1); }
+    }
+
+    .anim-logo {
+      animation: logoEnter 500ms cubic-bezier(0.2, 0, 0, 1) 0ms both;
+    }
+    .anim-name {
+      animation: nameEnter 700ms cubic-bezier(0.2, 0, 0, 1) 500ms both;
+    }
+    .anim-tagline {
+      animation: taglineEnter 800ms cubic-bezier(0.2, 0, 0, 1) 1200ms both;
+    }
+    .anim-glow {
+      animation: glowPulse 1400ms cubic-bezier(0.2, 0, 0, 1) 1000ms both;
+      background: radial-gradient(circle, rgba(39, 132, 91, 0.22) 0%, rgba(39, 132, 91, 0.07) 48%, rgba(16, 17, 19, 0) 72%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-logo, .anim-name, .anim-tagline, .anim-glow {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body">
+  <main class="min-h-[884px] max-w-md mx-auto relative flex flex-col items-center justify-center bg-dark-background overflow-hidden px-page-margin" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle radial glow behind logo -->
+    <div aria-hidden="true" class="absolute inset-0 pointer-events-none flex items-center justify-center">
+      <div class="w-72 h-72 rounded-full anim-glow"></div>
+    </div>
+
+    <!-- Centered Brand Composition -->
+    <div class="relative z-10 flex flex-col items-center text-center gap-gutter-lg">
+
+      <!-- Custom Minimal Expensa Launcher Icon (Dark Mode) -->
+      <div class="anim-logo">
+        <svg width="88" height="88" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Expensa logo" class="drop-shadow-md">
+          <!-- Adaptive squircle container -->
+          <rect x="4" y="4" width="80" height="80" rx="22" fill="#191C1B" stroke="#2A313B" stroke-width="1.5"></rect>
+          <!-- Inner subtle ledger card -->
+          <path d="M24 30C24 26.6863 26.6863 24 30 24H58C61.3137 24 64 26.6863 64 30V58C64 61.3137 61.3137 64 58 64H30C26.6863 64 24 61.3137 24 58V30Z" fill="#193D2D"></path>
+          <!-- Minimal ledger lines -->
+          <path d="M33 34H55" stroke="#F3F4F6" stroke-width="3.5" stroke-linecap="round"></path>
+          <path d="M33 43H49" stroke="#27845B" stroke-width="3.5" stroke-linecap="round"></path>
+          <path d="M33 52H44" stroke="#F3F4F6" stroke-width="3.5" stroke-linecap="round"></path>
+          <!-- Subtle attention amber dot -->
+          <circle cx="55" cy="52" r="3.5" fill="#FCD34D"></circle>
+        </svg>
+      </div>
+
+      <!-- App Name & Tagline -->
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <h1 class="anim-name font-display text-display-lg-mobile text-dark-on-surface tracking-tight" data-design-text-token="display-lg-mobile">Expensa</h1>
+        <p class="anim-tagline font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Every expense, under control.</p>
+      </div>
+
+    </div>
+  </main>
+
+
+</body></html>
